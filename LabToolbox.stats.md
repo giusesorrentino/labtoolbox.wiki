@@ -1,6 +1,6 @@
 This module provides statistical analysis tools, including histogram generation with Gaussianity tests, residual analysis, synthetic data generation, outlier removal, and Bayesian parameter estimation using MCMC methods. It integrates with libraries such as `numpy`, `matplotlib`, `scipy`, `statsmodels`, `emcee`, and `lmfit`.
 
-### `Labtoolbox.stats.histogram`
+### `LabToolbox.stats.histogram`
 
 **Description**:  
 Plot the histogram of a dataset and assess its Gaussianity using statistical indicators and a Shapiro-Wilk test. The function visualizes the empirical distribution, overlays a Gaussian curve, and reports mean, standard deviation, skewness, kurtosis, and a normality test p-value.
@@ -35,7 +35,7 @@ Plot the histogram of a dataset and assess its Gaussianity using statistical ind
 ```
 -----
 
-### `Labtoolbox.stats.analyze_residuals`
+### `LabToolbox.stats.analyze_residuals`
 
 **Description**:  
 Analyze and visualize the residuals of a fit, including histogram, Gaussianity test, and autocorrelation test (Durbin-Watson statistic). The function plots residuals with uncertainty bands and provides statistical metrics.
@@ -110,7 +110,7 @@ array([...])
 array([...])
 ```
 
-### `LabToolbox.utils.remove_outliers`
+### `LabToolbox.stats.remove_outliers`
 
 **Description**:  
 Removes outliers from a data array according to the specified method, with options to compare against expected values.
@@ -127,7 +127,7 @@ Removes outliers from a data array according to the specified method, with optio
 
 ---
 
-### `LabToolbox.utils.posterior`
+### `LabToolbox.stats.posterior`
 
 **Description**:  
 Performs a Bayesian analysis with `emcee` for fitting a function with many parameters using Markov Chain Monte Carlo (MCMC). It calculates the Maximum Likelihood Estimation (MLE) parameters and visualizes the results with a corner plot.
