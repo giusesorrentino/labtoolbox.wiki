@@ -15,10 +15,6 @@ Computes uncertainty propagation via numerical derivatives for a given function,
 - `f_vals` (*np.ndarray*): Central values of the function, shape `(N,)`.  
 - `f_std` (*np.ndarray*): Propagated uncertainty, shape `(N,)`.
 
-**Notes**:  
-- The step size `h` for numerical derivatives is determined as the minimum non-zero difference between consecutive points divided by 100, ensuring a fine approximation.  
-- The method assumes independence of input uncertainties and computes the total uncertainty as the square root of the sum of squared partial derivatives multiplied by their respective uncertainties.
-
 ---
 
 ## `LabToolbox.uncertainty.propagate`
