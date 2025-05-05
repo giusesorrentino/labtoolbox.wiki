@@ -33,3 +33,15 @@ To begin using `LabToolbox`, ensure you have Python installed along with the req
 ```bash
 pip install LabToolbox
 ```
+
+## Contributing
+
+`LabToolbox` is an open-source project, and contributions are welcome! If you encounter issues, have suggestions for new features, or want to contribute code, please visit the [GitHub repository](https://github.com/giusesorrentino/LabToolbox).
+
+## Contact
+
+For questions, bug reports, or feature requests, please open an issue on the GitHub repository or contact the maintainers at [sorrentinogiuse@icloud.com](mailto:sorrentinogiuse@icloud.com).
+
+---
+
+This wiki is continuously updated to reflect the latest features and improvements in `LabToolbox`. Explore the module documentation to discover the full capabilities of the package, and happy analyzing!
