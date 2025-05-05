@@ -130,27 +130,39 @@ Removes outliers from a data array according to the specified method, with optio
 ### `LabToolbox.stats.posterior`
 
 **Description**:  
-Performs a Bayesian analysis with `emcee` for fitting a function with many parameters using Markov Chain Monte Carlo (MCMC). It calculates the Maximum Likelihood Estimation (MLE) parameters and visualizes the results with a corner plot.
+Performs a Bayesian analysis using the `emcee` package to fit a user-defined model function to data via Markov Chain Monte Carlo (MCMC). It first estimates the parameters with a classical least-squares fit and then samples the posterior distribution using MCMC. It reports both the median and Maximum Likelihood Estimation (MLE) values, and visualizes the posterior distribution with a corner plot.
 
 **Parameters**:  
 - `x` (*array-like*): Measured values for the independent variable.  
 - `y` (*array-like*): Measured values for the dependent variable (to be fitted to the model).  
 - `sy` (*array-like*): Uncertainties on the measurements of the dependent variable.  
-- `f` (*function*): Model function to be fitted to the data. The function should accept an independent variable `x` as the first argument and the free parameters as subsequent arguments.  
-- `p0` (*list*): List of initial values for the free parameters of the model. Example: `[a0, b0, c0]`, where each element corresponds to the initial value of a parameter.  
-- `burn` (*int, optional*): Number of "burn-in steps" to exclude the first samples from the Markov chain that might be correlated (default is 1000).  
-- `steps` (*int, optional*): Total number of steps for the Markov chain (default is 5000).  
-- `thin` (*int, optional*): Subsampling factor (default is 10), to reduce correlation between samples.  
-- `maxfev` (*int*): Maximum number of iterations for the `curve_fit` function.
+- `f` (*function*): Model function to be fitted to the data. The function must accept an independent variable `x` as first argument and free parameters as subsequent arguments.  
+- `p0` (*list*): Initial guess for the model parameters. Example: `[a0, b0, c0]`, where each value is the initial estimate of a parameter.  
+- `burn` (*int, optional*): Number of burn-in steps to discard from the beginning of each MCMC chain (default: 1000).  
+- `steps` (*int, optional*): Total number of steps in the MCMC chains (default: 5000).  
+- `thin` (*int, optional*): Thinning factor to reduce autocorrelation in the chain (default: 10).  
+- `maxfev` (*int, optional*): Maximum number of iterations allowed for the initial least-squares optimization (`curve_fit`, default: 5000).  
+- `names` (*list of str, optional*): Parameter names. If `None`, use `['p0', 'p1', ...]`. Used for labeling the corner plot.  
+- `prior_bounds` (*list of tuple, optional*): List of `(min, max)` bounds for each parameter. If `None`, uses non-informative priors (only enforces positivity).
 
 **Returns**:  
-- `res.params` (*Params*): Object containing the optimized parameters and uncertainties on the obtained parameters.  
-- `res.flatchain` (*array-like*): Flattened chain of MCMC samples, useful for statistical analysis.
+- `params` (*lmfit.Parameters*): Parameters object with best-fit values (MLE) after optimization.  
+- `flat_samples` (*np.ndarray*): Flattened MCMC chain after burn-in and thinning, shape `(n_samples, n_parameters)`.
 
 **Notes**:  
-- The function visualizes a corner plot of the posterior parameters and prints the median values and uncertainties on the parameters, along with the results of the Maximum Likelihood Estimation (MLE).  
-- See [this link](https://lmfit.github.io/lmfit-py/fitting.html#lmfit.minimizer.MinimizerResult) for further details on the `lmfit` implementation.
+- The function plots the posterior distributions using `corner`, with labels and truth values from the maximum likelihood estimation.  
+- It prints both the posterior medians with uncertainties and the MLE values.  
+- Only uniform priors are currently supported; parameters are rejected if outside the user-specified bounds or if negative (in the absence of bounds).  
 
+**Example**:
+```python
+>>> def model(x, a, b):
+...     return a * x + b
+>>> x = np.linspace(0, 10, 50)
+>>> y = model(x, 2.5, 1.0) + np.random.normal(0, 0.5, size=x.size)
+>>> sy = 0.5 * np.ones_like(y)
+>>> posterior(x, y, sy, model, [1, 1])
+```
 ---
 
 This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
