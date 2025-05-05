@@ -21,7 +21,7 @@ Computes uncertainty propagation via numerical derivatives for a given function,
 
 ---
 
-## ` LabToolbox.uncertainty.propagate`
+## `LabToolbox.uncertainty.propagate`
 
 **Description**:  
 Propagates uncertainty from input arrays to a generic function using the `uncertainty_class` library, supporting both Delta method and Monte Carlo approaches. This function is versatile, handling multiple variables and optional parameters with customizable methods.
