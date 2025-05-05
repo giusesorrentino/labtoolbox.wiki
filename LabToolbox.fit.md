@@ -38,8 +38,6 @@ Performs a linear fit (Weighted Least Squares or Ordinary Least Squares) on expe
 **Notes**:  
 - The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.  
 - LaTeX formatting is embedded in the strings used to display the units of `m` and `c`; manual `$...$` is not required.  
-- If `c_scale = 0` (recommended when using `c_units`), `c_units` represents the suffix corresponding to $10^{\text{yscale}}$ (+ `y_units`).  
-- If `m_scale = 0` (recommended when using `m_units`), `m_units` represents the suffix corresponding to $10^{\text{yscale} - \text{xscale}}$ (+ `y_units/x_units`).
 
 ---
 
