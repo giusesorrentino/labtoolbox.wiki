@@ -1,6 +1,6 @@
 This module provides statistical analysis tools, including histogram generation with Gaussianity tests, residual analysis, synthetic data generation, outlier removal, and Bayesian parameter estimation using MCMC methods. It integrates with libraries such as `numpy`, `matplotlib`, `scipy`, `statsmodels`, `emcee`, and `lmfit`.
 
-### `LabToolbox.stats.histogram`
+## `LabToolbox.stats.histogram`
 
 **Description**:  
 Plot the histogram of a dataset and assess its Gaussianity using statistical indicators and a Shapiro-Wilk test. The function visualizes the empirical distribution, overlays a Gaussian curve, and reports mean, standard deviation, skewness, kurtosis, and a normality test p-value.
@@ -35,7 +35,7 @@ Plot the histogram of a dataset and assess its Gaussianity using statistical ind
 ```
 -----
 
-### `LabToolbox.stats.analyze_residuals`
+## `LabToolbox.stats.analyze_residuals`
 
 **Description**:  
 Analyze and visualize the residuals of a fit, including histogram, Gaussianity test, and autocorrelation test (Durbin-Watson statistic). The function plots residuals with uncertainty bands and provides statistical metrics.
@@ -73,7 +73,7 @@ Analyze and visualize the residuals of a fit, including histogram, Gaussianity t
 
 ---
 
-### `LabToolbox.stats.samples`
+## `LabToolbox.stats.samples`
 
 **Description**:  
 Generate synthetic data from common probability distributions, supporting a variety of statistical models for simulation purposes.
@@ -110,7 +110,7 @@ array([...])
 array([...])
 ```
 
-### `LabToolbox.stats.remove_outliers`
+## `LabToolbox.stats.remove_outliers`
 
 **Description**:  
 Removes outliers from a data array according to the specified method, with options to compare against expected values.
@@ -127,7 +127,7 @@ Removes outliers from a data array according to the specified method, with optio
 
 ---
 
-### `LabToolbox.stats.posterior`
+## `LabToolbox.stats.posterior`
 
 **Description**:  
 Performs a Bayesian analysis using the `emcee` package to fit a user-defined model function to data via Markov Chain Monte Carlo (MCMC). It first estimates the parameters with a classical least-squares fit and then samples the posterior distribution using MCMC. It reports both the median and Maximum Likelihood Estimation (MLE) values, and visualizes the posterior distribution with a corner plot.
