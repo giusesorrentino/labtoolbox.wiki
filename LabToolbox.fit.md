@@ -74,7 +74,7 @@ Performs a general-purpose fit of multi-parameter functions to experimental data
 - `p_value` (*float*): Fit p-value (probability that the observed chi-square is compatible with the model).
 
 **Notes**:  
-- The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.
+The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.
 
 ---
 
