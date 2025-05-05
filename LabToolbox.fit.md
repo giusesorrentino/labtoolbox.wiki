@@ -1,6 +1,6 @@
 This module contains functions for performing linear and non-linear curve fitting, including weighted least squares (WLS) and ordinary least squares (OLS) regression, general-purpose model fitting, and bootstrap analysis. It integrates with libraries such as `numpy`, `scipy`, `statsmodels`, and `matplotlib` for robust statistical analysis and visualization.
 
-## `Labtoolbox.fit.lin_fit`
+## `LabToolbox.fit.lin_fit`
 
 **Description**:  
 Performs a linear fit (Weighted Least Squares or Ordinary Least Squares) on experimental data and generates a plot displaying the regression line, uncertainty band, and optionally residuals. The function handles scaling of axes and parameters, supports custom units, and provides statistical metrics such as reduced chi-square and p-value.
@@ -43,7 +43,7 @@ Performs a linear fit (Weighted Least Squares or Ordinary Least Squares) on expe
 
 ---
 
-## `Labtoolbox.fit.model_fit`
+## `LabToolbox.fit.model_fit`
 
 **Description**:  
 Performs a general-purpose fit of multi-parameter functions to experimental data, with an option to display residuals. This function leverages `scipy.optimize.curve_fit` and supports custom bounds, logarithmic scales, and uncertainty bands.
