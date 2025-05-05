@@ -28,7 +28,7 @@ Each module is documented in detail, with descriptions of functions, parameters,
 
 ## Getting Started
 
-To begin using `LabToolbox`, ensure you have Python installed along with the required dependencies (`numpy`, `scipy`, `matplotlib`, etc.). You can install `LabToolbox` via pip (if available) or by cloning the repository from GitHub.
+To begin using `LabToolbox`, ensure you have Python installed along with the required dependencies (`numpy`, `scipy`, `matplotlib`, etc.). You can install `LabToolbox` via pip or by cloning the repository from GitHub.
 
 ```bash
 pip install LabToolbox
