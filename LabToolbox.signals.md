@@ -21,7 +21,7 @@ Compute and plot the power spectrum or power spectral density (PSD) of a real-va
 - `power` (*ndarray*): Power spectrum or PSD (normalized if `normalize=True`).
 
 **Notes**:  
-- LaTeX formatting is already embedded in the strings used to display the units of the y-axis. You do not need to use "$...$".
+LaTeX formatting is already embedded in the strings used to display the units of the y-axis. You do not need to use `"$...$"`.
 
 ---
 
@@ -48,7 +48,7 @@ Computes the discrete Fourier series approximation of a sampled function, option
 - `b_n` (*ndarray*): Array of sine coefficients (Fourier coefficients of the odd part of the function), corresponding to each harmonic up to the specified order.
 
 **Notes**:  
-- The values of `xscale` and `yscale` affect only the axis scaling in the plot. All outputs are estimated using the original input data as provided.
+The values of `xscale` and `yscale` affect only the axis scaling in the plot. All outputs are estimated using the original input data as provided.
 
 ---
 
@@ -76,7 +76,7 @@ Compute the Fourier series approximation of a continuous function $f(x)$ over a 
 - `b_n` (*ndarray*): Array of sine coefficients (Fourier coefficients of the odd part of the function), corresponding to each harmonic up to the specified order.
 
 **Notes**:  
-- The values of `xscale` and `yscale` affect only the axis scaling in the plot and have no impact on the fitting computation itself. All model parameters are estimated using the original input data as provided.
+The values of `xscale` and `yscale` affect only the axis scaling in the plot. All parameters are estimated using the original input data as provided.
 
 ---
 
