@@ -1,6 +1,6 @@
 This module provides utility functions for statistical calculations, data formatting, and visualization support within the `LabToolbox` package. It includes custom implementations of mean, covariance, and variance, as well as tools for formatting results and generating LaTeX tables.
 
-### `LabToolbox.utils.my_mean`
+## `LabToolbox.utils.my_mean`
 
 **Description**:  
 Calculates the weighted mean of an array using provided weights.
@@ -14,7 +14,7 @@ Calculates the weighted mean of an array using provided weights.
 
 ---
 
-### `LabToolbox.utils.my_cov`
+## `LabToolbox.utils.my_cov`
 
 **Description**:  
 Computes the weighted covariance between two arrays.
@@ -29,7 +29,7 @@ Computes the weighted covariance between two arrays.
 
 ---
 
-### `LabToolbox.utils.my_var`
+## `LabToolbox.utils.my_var`
 
 **Description**:  
 Computes the weighted variance of an array.
@@ -43,7 +43,7 @@ Computes the weighted variance of an array.
 
 ---
 
-### `LabToolbox.utils.my_line`
+## `LabToolbox.utils.my_line`
 
 **Description**:  
 Generates a linear function $y = mx + c$ for given $x$ values.
@@ -58,7 +58,7 @@ Generates a linear function $y = mx + c$ for given $x$ values.
 
 ---
 
-### `LabToolbox.utils.y_estrapolato`
+## `LabToolbox.utils.y_estrapolato`
 
 **Description**:  
 Computes the extrapolated `y` values and their uncertainties for a linear model, accounting for covariance between slope and intercept.
@@ -78,7 +78,7 @@ Computes the extrapolated `y` values and their uncertainties for a linear model,
 
 ---
 
-### `LabToolbox.utils.format_result`
+## `LabToolbox.utils.format_result`
 
 **Description**:  
 Rounds a value and its uncertainty to consistent significant figures based on the uncertainty's order of magnitude.
@@ -90,12 +90,9 @@ Rounds a value and its uncertainty to consistent significant figures based on th
 **Returns**:  
 - (*tuple*): Tuple `(rounded_mean, rounded_sigma)` containing the rounded value and uncertainty.
 
-**Notes**:  
-- Raises `ValueError` if `data_err` is zero.
-
 ---
 
-### `LabToolbox.utils.format_value_auto`
+## `LabToolbox.utils.format_value_auto`
 
 **Description**:  
 Automatically formats a value and its uncertainty into a LaTeX-compatible string, applying scientific notation or fixed precision based on the uncertainty's magnitude.
@@ -109,13 +106,9 @@ Automatically formats a value and its uncertainty into a LaTeX-compatible string
 **Returns**:  
 - (*str*): Formatted string in LaTeX syntax (e.g., `(1.23 \pm 0.04) m`).
 
-**Notes**:  
-- Handles cases where `err` is zero, `NaN`, or infinite by returning the value alone.  
-- Applies scientific notation for large or small values.
-
 ---
 
-### `LabToolbox.utils.PrintResult`
+## `LabToolbox.utils.PrintResult`
 
 **Description**:  
 Prints a formatted string in the "mean ± sigma" format, with sigma rounded to two significant figures and mean rounded consistently.
@@ -129,13 +122,9 @@ Prints a formatted string in the "mean ± sigma" format, with sigma rounded to t
 **Returns**:  
 - (*None*): Prints the formatted string directly.
 
-**Notes**:  
-- Raises `ValueError` if `err` is zero.  
-- Includes a relative uncertainty percentage if the value is non-zero.
-
 ---
 
-### `LabToolbox.utils.to_latex_table`
+## `LabToolbox.utils.to_latex_table`
 
 **Description**:  
 Writes a LaTeX-formatted table to a file with a caption, label, and predefined styling.
@@ -147,13 +136,9 @@ Writes a LaTeX-formatted table to a file with a caption, label, and predefined s
 - `caption` (*str*): Caption text of the table.  
 - `label` (*str*): Label used for referencing the table in LaTeX.
 
-**Notes**:  
-- Assumes all elements of `data` and `header` are convertible to strings.  
-- Does not escape LaTeX special characters; input should be LaTeX-safe.
-
 ---
 
-### `LabToolbox.utils.noise`
+## `LabToolbox.utils.noise`
 
 **Description**:  
 Generates an array of random noise samples from a normal distribution.
@@ -165,10 +150,12 @@ Generates an array of random noise samples from a normal distribution.
 **Returns**:  
 - (*numpy.ndarray*): Array of `n` random samples with mean 0 and standard deviation `std`.
 
-### `LabToolbox.utils.staralt`
+## `LabToolbox.utils.staralt`
 
 **Description**:  
 Plot the altitude (elevation) of a celestial object over the course of a night, with optional plotting of the Moon's altitude and illumination. The function uses `astropy` to compute the altitude of the target object and the Moon (if enabled) for a specified location and date, generating a visualization of their elevation as a function of time.
+
+**Available in future updates!**
 
 **Parameters**:  
 - `obj` (*str*): Name or IAU identifier of the target object (resolvable via `astropy`).  
@@ -180,14 +167,11 @@ Plot the altitude (elevation) of a celestial object over the course of a night, 
 - `notshow` (*tuple of str, optional*): Tuple of strings specifying which information to exclude from the title. If `"all"` is provided, the title is not shown at all. Possible values include `"location"` and `"date"`. Default is `None` (all information included).
 
 **Returns**:  
-- (*None*): The function generates a plot of the altitude (in degrees) of the specified celestial object (and optionally the Moon) as a function of time (UTC).
-
-**Notes**:   
-If the target object is never above the horizon during the specified time range, a warning is issued.  
+- (*None*): The function generates a plot of the altitude (in degrees) of the specified celestial object (and optionally the Moon) as a function of time (UTC). 
 
 **Example**:  
 ```python
->>> starlat("Vega", (11.0, 43.0, 500, 2), "2025-06-15", moon=True, time_range=("18:00", "06:00"), loctitle="My Observatory")
+>>> staralt("Vega", (11.0, 43.0, 500, 2), "2025-06-15", moon=True, time_range=("18:00", "06:00"), loctitle="My Observatory")
 ```
 ---
 
