@@ -60,8 +60,7 @@ Analyze and visualize the residuals of a fit, including histogram, Gaussianity t
 
 **Notes**:  
 - The residuals are computed as $\text{resid} = \text{data} - \text{expected data}$, and scaled by $10^\text{scale}$.  
-- The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{sigma data}^2 / \text{len(sigma data)}}$.  
-- A histogram of residuals is plotted, along with a best-fit Gaussian PDF scaled to match the histogram area.  
+- The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{sigma data}^2 / \text{len(sigma data)}}$.   
 - The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
 - The Shapiro–Wilk test is used to test for normality:  
   - If `p_value >= 0.05`, residuals are considered consistent with a normal distribution.  
@@ -69,7 +68,6 @@ Analyze and visualize the residuals of a fit, including histogram, Gaussianity t
   - Values ≈ 2 suggest no autocorrelation.  
   - Values < 1.5 suggest positive autocorrelation.  
   - Values > 2.5 suggest negative autocorrelation.  
-- The `confidence` parameter sets the width of the dashed bounds plotted above and below the residuals.
 
 ---
 
@@ -96,9 +94,6 @@ Generate synthetic data from common probability distributions, supporting a vari
 
 **Returns**:  
 - `data` (*ndarray*): Array of length `n` with samples drawn from the specified distribution.
-
-**Raises**:  
-- `ValueError`: If an unsupported `distribution` is specified or required parameters are missing.
 
 **Examples**:  
 ```python
@@ -150,9 +145,7 @@ Performs a Bayesian analysis using the `emcee` package to fit a user-defined mod
 - `flat_samples` (*np.ndarray*): Flattened MCMC chain after burn-in and thinning, shape `(n_samples, n_parameters)`.
 
 **Notes**:  
-- The function plots the posterior distributions using `corner`, with labels and truth values from the maximum likelihood estimation.  
-- It prints both the posterior medians with uncertainties and the MLE values.  
-- Only uniform priors are currently supported; parameters are rejected if outside the user-specified bounds or if negative (in the absence of bounds).  
+Only uniform priors are currently supported; parameters are rejected if outside the user-specified bounds or if negative (in the absence of bounds).  
 
 **Example**:
 ```python
