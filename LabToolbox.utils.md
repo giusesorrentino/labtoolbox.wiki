@@ -164,3 +164,9 @@ Generates an array of random noise samples from a normal distribution.
 
 **Returns**:  
 - (*numpy.ndarray*): Array of `n` random samples with mean 0 and standard deviation `std`.
+
+### `LabToolbox.utils.staralt`
+
+Work in progress...
+
+---
