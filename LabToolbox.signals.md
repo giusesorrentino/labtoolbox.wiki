@@ -1,6 +1,10 @@
+
+
 This module provides functions for signal processing and analysis, including power spectrum computation, discrete Fourier series approximation, and harmonic decomposition of real-valued signals. It leverages libraries such as `numpy`, `scipy`, and `matplotlib` for efficient computation and visualization.
 
-### `LabToolbox.signals.power_spectrum`
+**Available in future updates!**
+
+## `LabToolbox.signals.power_spectrum`
 
 **Description**:  
 Compute and plot the power spectrum or power spectral density (PSD) of a real-valued discrete signal. The function supports normalization, logarithmic scaling, and unit customization, making it suitable for analyzing periodic or noisy data.
@@ -25,7 +29,7 @@ LaTeX formatting is already embedded in the strings used to display the units of
 
 ---
 
-### `LabToolbox.signals.dfs`
+## `LabToolbox.signals.dfs`
 
 **Description**:  
 Computes the discrete Fourier series approximation of a sampled function, optionally applying a low-pass filter and plotting the results. This function is useful for reconstructing periodic signals from discrete data.
@@ -52,7 +56,7 @@ The values of `xscale` and `yscale` affect only the axis scaling in the plot. Al
 
 ---
 
-### `LabToolbox.signals.fourier_series`
+## `LabToolbox.signals.fourier_series`
 
 **Description**:  
 Compute the Fourier series approximation of a continuous function $f(x)$ over a specified interval, with optional plotting of the original and approximated functions.
@@ -80,7 +84,7 @@ The values of `xscale` and `yscale` affect only the axis scaling in the plot. Al
 
 ---
 
-### `LabToolbox.signals.harmonic`
+## `LabToolbox.signals.harmonic`
 
 **Description**:  
 Identify the dominant harmonics present in a real-valued signal by computing the FFT and detecting peaks in the amplitude spectrum. This function does not reconstruct the time-domain components but reports the strongest harmonics.
@@ -96,7 +100,7 @@ Identify the dominant harmonics present in a real-valued signal by computing the
 
 ---
 
-### `LabToolbox.signals.decompose`
+## `LabToolbox.signals.decompose`
 
 **Description**:  
 Reconstruct specified sinusoidal components from a real-valued signal using linear least squares to fit the time-domain data to a sum of sinusoids at given frequencies.
