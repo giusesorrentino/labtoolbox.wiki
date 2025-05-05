@@ -1,0 +1,156 @@
+This module provides statistical analysis tools, including histogram generation with Gaussianity tests, residual analysis, synthetic data generation, outlier removal, and Bayesian parameter estimation using MCMC methods. It integrates with libraries such as `numpy`, `matplotlib`, `scipy`, `statsmodels`, `emcee`, and `lmfit`.
+
+### `Labtoolbox.stats.histogram`
+
+**Description**:  
+Plot the histogram of a dataset and assess its Gaussianity using statistical indicators and a Shapiro-Wilk test. The function visualizes the empirical distribution, overlays a Gaussian curve, and reports mean, standard deviation, skewness, kurtosis, and a normality test p-value.
+
+**Parameters**:  
+- `data` (*array-like*): Numerical data representing the variable of interest.  
+- `sigma_data` (*array-like or None*): Array of uncertainties associated with each element of `data`. If `None`, uncertainties are not included in the computation of the effective standard deviation.  
+- `scale` (*int, optional*): Scaling exponent for `data` and `sigma_data` (default is `0`). For example, `scale = -2` rescales the inputs by `10**2`.  
+- `label` (*str, optional*): Label for the x-axis, typically the name of the variable.  
+- `unit` (*str, optional*): Unit of measurement for the x-axis variable (e.g., "cm"). If provided, it will be displayed in the axis label and summary output.
+
+**Returns**:  
+- `mean` (*float*): Arithmetic mean of the scaled data.  
+- `sigma` (*float*): Effective standard deviation of the distribution, accounting for both the empirical spread and uncertainties (if provided).  
+- `skewness` (*float*): Skewness of the distribution.  
+- `kurtosis` (*float*): Excess kurtosis (fourth standardized moment minus 3) of the distribution.  
+- `p_value` (*float*): p-value from the Shapiro-Wilk test for normality.
+
+**Notes**:  
+- The effective standard deviation is computed as $\sqrt{\text{data.std()}^2 + \sum \text{sigma data}^2 / \text{len(data)}}$ if `sigma_data` is provided.  
+- The function rescales both `data` and `sigma_data` by $10^\text{scale}$ for display purposes, but all statistics are computed on the scaled data.  
+- The histogram is plotted using adaptive binning (`bins="auto"`) and normalized using the mean bin width to allow direct comparison with the overlaid Gaussian PDF.  
+- The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
+- The Shapiro-Wilk test is used to assess normality.  
+- The printed output includes the mean, standard deviation, skewness, kurtosis, and a qualitative assessment of Gaussianity.
+
+**Example**:  
+```python
+>>> x = np.random.normal(loc=5, scale=0.2, size=100)
+>>> sigmax = np.full_like(x, 0.05)
+>>> histogram(x, sigmax, scale=-2, label="Length", unit="cm")
+```
+-----
+
+### `Labtoolbox.stats.analyze_residuals`
+
+**Description**:  
+Analyze and visualize the residuals of a fit, including histogram, Gaussianity test, and autocorrelation test (Durbin-Watson statistic). The function plots residuals with uncertainty bands and provides statistical metrics.
+
+**Parameters**:  
+- `data` (*array-like*): Measured data points.  
+- `expected_data` (*array-like*): Expected values to compare with `data` (e.g., from a model, theoretical prediction, or fit).  
+- `sigma_data` (*array-like*): Uncertainties (standard deviations) associated with each data point in `data`.  
+- `scale` (*int, optional*): Scaling exponent applied to all quantities (e.g., `scale = -2` scales meters to centimeters). Default is `0`.  
+- `unit` (*str, optional*): Unit of measurement of the data (e.g., `"cm"` or `"s"`). Used for labeling axes. Default is an empty string.  
+- `bin` (*int or str, optional*): Number of bins or binning strategy passed to `matplotlib.pyplot.hist`. If `None`, uses `"auto"`.  
+- `confidence` (*float, optional*): Confidence factor for visualizing bounds (e.g., `confidence = 2` draws ±2σ bounds). Default is `2`.  
+- `norm` (*bool, optional*): If `True`, residuals in the upper panel will be normalized. Default is `False`.
+
+**Returns**:  
+- `mean` (*float*): Mean value of the residuals, after applying the specified scale.  
+- `sigma` (*float*): Estimated standard deviation of the residuals, weighted by `sigma_data`.  
+- `skewness` (*float*): Skewness (third standardized moment) of the residual distribution.  
+- `kurtosis` (*float*): Excess kurtosis (fourth standardized moment minus 3) of the residual distribution.  
+- `p_value` (*float*): p-value from the Shapiro–Wilk normality test.  
+- `dw` (*float*): Durbin–Watson statistic for testing autocorrelation in the residuals.
+
+**Notes**:  
+- The residuals are computed as $\text{resid} = \text{data} - \text{expected data}$, and scaled by $10^\text{scale}$.  
+- The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{sigma data}^2 / \text{len(sigma data)}}$.  
+- A histogram of residuals is plotted, along with a best-fit Gaussian PDF scaled to match the histogram area.  
+- The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
+- The Shapiro–Wilk test is used to test for normality:  
+  - If `p_value >= 0.05`, residuals are considered consistent with a normal distribution.  
+- The Durbin–Watson statistic is used to detect first-order autocorrelation:  
+  - Values ≈ 2 suggest no autocorrelation.  
+  - Values < 1.5 suggest positive autocorrelation.  
+  - Values > 2.5 suggest negative autocorrelation.  
+- The `confidence` parameter sets the width of the dashed bounds plotted above and below the residuals.
+
+---
+
+### Function: `samples`
+
+**Description**:  
+Generate synthetic data from common probability distributions, supporting a variety of statistical models for simulation purposes.
+
+**Parameters**:  
+- `n` (*int*): Number of data points to generate.  
+- `distribution` (*{'normal', 'uniform', 'exponential', 'poisson', 'binomial', 'gamma', 'beta', 'lognormal', 'weibull', 'chi2', 't'}, optional*): Type of distribution to sample from. Default is `'normal'`.  
+- `**params` (*dict*): Distribution-specific parameters:  
+  - `normal`: `mu` (mean), `sigma` (stddev)  
+  - `uniform`: `low`, `high`  
+  - `exponential`: `scale` (1/lambda)  
+  - `poisson`: `lam` (expected rate)  
+  - `binomial`: `n` (number of trials), `p` (success probability)  
+  - `gamma`: `shape`, `scale`  
+  - `beta`: `alpha`, `beta`  
+  - `lognormal`: `mean`, `sigma`  
+  - `weibull`: `shape`  
+  - `chi2`: `df` (degrees of freedom)  
+  - `t`: `df` (degrees of freedom)
+
+**Returns**:  
+- `data` (*ndarray*): Array of length `n` with samples drawn from the specified distribution.
+
+**Raises**:  
+- `ValueError`: If an unsupported `distribution` is specified or required parameters are missing.
+
+**Examples**:  
+```python
+>>> samples(1000, 'normal', mu=0, sigma=1)
+array([...])
+>>> samples(500, 'uniform', low=0, high=10)
+array([...])
+>>> samples(200, 'poisson', lam=3)
+array([...])
+```
+
+### `LabToolbox.utils.remove_outliers`
+
+**Description**:  
+Removes outliers from a data array according to the specified method, with options to compare against expected values.
+
+**Parameters**:  
+- `data` (*array-like*): Observed data.  
+- `data_err` (*array-like, optional*): Uncertainties on the data. Necessary if comparing with `'expected'`.  
+- `expected` (*array-like, optional*): Expected values for the data. If provided, the `'zscore'` method is automatically used.  
+- `method` (*str, optional*): Method to use (`"zscore"`, `"mad"`, or `"iqr"`). Default: `"zscore"`.  
+- `threshold` (*float, optional*): Threshold value to identify outliers. Default: `3.0`.
+
+**Returns**:  
+- `data_clean` (*ndarray*): Data without outliers.
+
+---
+
+### `LabToolbox.utils.posterior`
+
+**Description**:  
+Performs a Bayesian analysis with `emcee` for fitting a function with many parameters using Markov Chain Monte Carlo (MCMC). It calculates the Maximum Likelihood Estimation (MLE) parameters and visualizes the results with a corner plot.
+
+**Parameters**:  
+- `x` (*array-like*): Measured values for the independent variable.  
+- `y` (*array-like*): Measured values for the dependent variable (to be fitted to the model).  
+- `sy` (*array-like*): Uncertainties on the measurements of the dependent variable.  
+- `f` (*function*): Model function to be fitted to the data. The function should accept an independent variable `x` as the first argument and the free parameters as subsequent arguments.  
+- `p0` (*list*): List of initial values for the free parameters of the model. Example: `[a0, b0, c0]`, where each element corresponds to the initial value of a parameter.  
+- `burn` (*int, optional*): Number of "burn-in steps" to exclude the first samples from the Markov chain that might be correlated (default is 1000).  
+- `steps` (*int, optional*): Total number of steps for the Markov chain (default is 5000).  
+- `thin` (*int, optional*): Subsampling factor (default is 10), to reduce correlation between samples.  
+- `maxfev` (*int*): Maximum number of iterations for the `curve_fit` function.
+
+**Returns**:  
+- `res.params` (*Params*): Object containing the optimized parameters and uncertainties on the obtained parameters.  
+- `res.flatchain` (*array-like*): Flattened chain of MCMC samples, useful for statistical analysis.
+
+**Notes**:  
+- The function visualizes a corner plot of the posterior parameters and prints the median values and uncertainties on the parameters, along with the results of the Maximum Likelihood Estimation (MLE).  
+- See [this link](https://lmfit.github.io/lmfit-py/fitting.html#lmfit.minimizer.MinimizerResult) for further details on the `lmfit` implementation.
+
+---
+
+This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
