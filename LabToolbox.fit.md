@@ -80,7 +80,7 @@ Performs a general-purpose fit of multi-parameter functions to experimental data
 
 ---
 
-### `LabToolbox.fit.bootstrap_fit`
+## `LabToolbox.fit.bootstrap_fit`
 
 **Description**:  
 Performs a bootstrap analysis of the fit to estimate the parameter distributions, optionally accounting for uncertainties in the dependent variable. This method is useful for assessing the robustness of fit parameters through resampling.
