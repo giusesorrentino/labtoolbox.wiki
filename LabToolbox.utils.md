@@ -170,3 +170,5 @@ Generates an array of random noise samples from a normal distribution.
 Work in progress...
 
 ---
+
+This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
