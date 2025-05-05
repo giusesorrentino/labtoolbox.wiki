@@ -74,3 +74,7 @@ Estimates the propagated uncertainty on a function of `N` variables using Monte 
 >>> def f(x, y): return x * y
 >>> montecarlo_uncertainty(f, [2.0, 3.0], [0.1, 0.2])
 (6.00..., 0.42...)
+```
+---
+
+This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
