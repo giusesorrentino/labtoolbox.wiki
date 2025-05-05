@@ -100,10 +100,6 @@ Performs a bootstrap analysis of the fit to estimate the parameter distributions
 - `popt_std` (*array*): Standard deviations of the parameters (as uncertainty estimates).  
 - `all_popt` (*array*): Full array of all parameter estimates (shape: `[n_iter, n_params]`).
 
-**Notes**:  
-- If a fit fails to converge during an iteration, it is skipped, ensuring robustness of the analysis.  
-- Parameters are reported with appropriate scientific notation and units based on their magnitude and the provided `punits`.
-
 ---
 
 This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
