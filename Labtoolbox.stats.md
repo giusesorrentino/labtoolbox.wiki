@@ -73,7 +73,7 @@ Analyze and visualize the residuals of a fit, including histogram, Gaussianity t
 
 ---
 
-### Function: `samples`
+### `LabToolbox.stats.samples`
 
 **Description**:  
 Generate synthetic data from common probability distributions, supporting a variety of statistical models for simulation purposes.
