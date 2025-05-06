@@ -19,20 +19,17 @@ Plot the histogram of a dataset and assess its Gaussianity using statistical ind
 - `kurtosis` (*float*): Excess kurtosis (fourth standardized moment minus 3) of the distribution.  
 - `p_value` (*float*): p-value from the Shapiro-Wilk test for normality.
 
-**Notes**:  
-- The effective standard deviation is computed as $\sqrt{\text{data.std()}^2 + \sum \text{sigma data}^2 / \text{len(data)}}$ if `sigma_data` is provided.  
-- The function rescales both `data` and `sigma_data` by $10^\text{scale}$ for display purposes, but all statistics are computed on the scaled data.  
-- The histogram is plotted using adaptive binning (`bins="auto"`) and normalized using the mean bin width to allow direct comparison with the overlaid Gaussian PDF.  
-- The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
-- The Shapiro-Wilk test is used to assess normality.  
-- The printed output includes the mean, standard deviation, skewness, kurtosis, and a qualitative assessment of Gaussianity.
-
 **Example**:  
 ```python
 >>> x = np.random.normal(loc=5, scale=0.2, size=100)
 >>> sigmax = np.full_like(x, 0.05)
 >>> histogram(x, sigmax, scale=-2, label="Length", unit="cm")
 ```
+
+> **Notes**:  
+> - The effective standard deviation is computed as $\sqrt{\text{data.std()}^2 + \sum \text{sigma data}^2 / \text{len(data)}}$ if `sigma_data` is provided.  
+> - The function rescales both `data` and `sigma_data` by $10^\text{scale}$ for display purposes, but all statistics are computed on the scaled data.
+> - The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
 -----
 
 ## `LabToolbox.stats.analyze_residuals`
@@ -58,16 +55,10 @@ Analyze and visualize the residuals of a fit, including histogram, Gaussianity t
 - `p_value` (*float*): p-value from the Shapiro–Wilk normality test.  
 - `dw` (*float*): Durbin–Watson statistic for testing autocorrelation in the residuals.
 
-**Notes**:  
-- The residuals are computed as $\text{resid} = \text{data} - \text{expected data}$, and scaled by $10^\text{scale}$.  
-- The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{sigma data}^2 / \text{len(sigma data)}}$.   
-- The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
-- The Shapiro–Wilk test is used to test for normality:  
-  - If `p_value >= 0.05`, residuals are considered consistent with a normal distribution.  
-- The Durbin–Watson statistic is used to detect first-order autocorrelation:  
-  - Values ≈ 2 suggest no autocorrelation.  
-  - Values < 1.5 suggest positive autocorrelation.  
-  - Values > 2.5 suggest negative autocorrelation.  
+> **Notes**:  
+> - The residuals are computed as $\text{resid} = \text{data} - \text{expected data}$, and scaled by $10^\text{scale}$.  
+> - The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{sigma data}^2 / \text{len(sigma data)}}$.   
+> - The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
 
 ---
 
@@ -144,9 +135,6 @@ Performs a Bayesian analysis using the `emcee` package to fit a user-defined mod
 - `params` (*lmfit.Parameters*): Parameters object with best-fit values (MLE) after optimization.  
 - `flat_samples` (*np.ndarray*): Flattened MCMC chain after burn-in and thinning, shape `(n_samples, n_parameters)`.
 
-**Notes**:  
-Only uniform priors are currently supported; parameters are rejected if outside the user-specified bounds or if negative (in the absence of bounds).  
-
 **Example**:
 ```python
 >>> def model(x, a, b):
@@ -156,6 +144,9 @@ Only uniform priors are currently supported; parameters are rejected if outside 
 >>> sy = 0.5 * np.ones_like(y)
 >>> posterior(x, y, sy, model, [1, 1])
 ```
+
+> **Note**: Only uniform priors are currently supported; parameters are rejected if outside the user-specified bounds or if negative (in the absence of bounds).  
+
 ---
 
 This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
