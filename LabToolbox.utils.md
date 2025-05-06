@@ -56,10 +56,10 @@ Generates an array of random noise samples from a normal distribution.
 
 **Example**: 
 ```python
->>> convert(22.3, "GeV g", "TeV kg")
-Input:  22.3 [GeV g]
-Output: 2.23e-05 [TeV kg]
-np.float64(2.23e-05)
+>>> convert(22.3, "eV/nm", "meV/fm")
+Input:  22.3 [eV/nm]
+Output: 0.0223 [meV/fm]
+np.float64(0.0223)
 ```
 ---
 
