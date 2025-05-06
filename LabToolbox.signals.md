@@ -1,6 +1,6 @@
 This module provides functions for signal processing and analysis, including power spectrum computation, discrete Fourier series approximation, and harmonic decomposition of real-valued signals. It leverages libraries such as `numpy`, `scipy`, and `matplotlib` for efficient computation and visualization.
 
-> **NOTE**: Coming in future updates!
+> **Note**: Coming in future updates!
 
 ## `LabToolbox.signals.power_spectrum`
 
