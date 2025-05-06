@@ -7,10 +7,10 @@ Welcome to the **LabToolbox Wiki**, the official documentation for the `LabToolb
 `LabToolbox` is built to simplify complex data analysis workflows by offering robust, user-friendly functions that integrate seamlessly with popular scientific Python libraries such as `numpy`, `scipy`, `matplotlib`, `statsmodels`, `emcee`, and `lmfit`. The package emphasizes precision and flexibility, supporting tasks such as:
 
 - **Curve Fitting**: Perform weighted least squares (WLS) and ordinary least squares (OLS) regression, as well as general-purpose model fitting and bootstrap analysis.
-- **Uncertainty Propagation**: Compute uncertainties using numerical derivatives, Monte Carlo simulations, or advanced methods via the `uncertainty_class` library.
+- **Data Formatting and Visualization**: Create LaTeX-compatible tables, format results with proper significant figures, and produce publication-quality plots.
 - **Signal Processing**: Analyze signals with power spectrum computation, Fourier series approximations, and harmonic decomposition.
 - **Statistical Analysis**: Generate histograms, assess Gaussianity, analyze residuals, remove outliers, and perform Bayesian parameter estimation with MCMC.
-- **Data Formatting and Visualization**: Create LaTeX-compatible tables, format results with proper significant figures, and produce publication-quality plots.
+- **Uncertainty Propagation**: Compute uncertainties using numerical derivatives, Monte Carlo simulations, or advanced methods via the `uncertainty_class` library.
 
 Whether you're fitting experimental data, propagating uncertainties, or analyzing periodic signals, `LabToolbox` provides the tools you need to achieve accurate and reproducible results.
 
@@ -18,11 +18,11 @@ Whether you're fitting experimental data, propagating uncertainties, or analyzin
 
 The `LabToolbox` package is organized into several modules, each tailored to specific analysis tasks:
 
-- **`fit.py`**: Tools for linear and non-linear curve fitting, including WLS, OLS, and bootstrap methods.  
-- **`uncertainty.py`**: Functions for uncertainty propagation using numerical derivatives, Monte Carlo simulations, and external libraries.  
-- **`utils.py`**: Utility functions for statistical calculations, data formatting, and LaTeX table generation.  
-- **`signals.py`**: Signal processing tools for power spectrum analysis, Fourier series approximations, and harmonic decomposition.  
+- **`fit.py`**: Tools for linear and non-linear curve fitting, including WLS, OLS, and bootstrap methods.
+- **`signals.py`**: Signal processing tools for power spectrum analysis, Fourier series approximations, and harmonic decomposition.   
 - **`stats.py`**: Statistical analysis functions for histogram generation, residual analysis, synthetic data generation, outlier removal, and Bayesian inference.
+- **`uncertainty.py`**: Functions for uncertainty propagation using numerical derivatives, Monte Carlo simulations, and external libraries.  
+- **`utils.py`**: Utility functions for statistical calculations, data formatting, and LaTeX table generation.   
 
 Each module is documented in detail, with descriptions of functions, parameters, return values, and usage notes. Navigate to the respective module pages for comprehensive information.
 
