@@ -44,31 +44,6 @@ Generates an array of random noise samples from a normal distribution.
 
 ---
 
-## `LabToolbox.utils.staralt`
-
-**Description**:  
-Plot the altitude (elevation) of a celestial object over the course of a night, with optional plotting of the Moon's altitude and illumination. The function uses `astropy` to compute the altitude of the target object and the Moon (if enabled) for a specified location and date, generating a visualization of their elevation as a function of time.
-
-> **Note**: Coming in future updates!
-
-**Parameters**:  
-- `obj` (*str*): Name or IAU identifier of the target object (resolvable via `astropy`).  
-- `location_coords` (*tuple*): Tuple of (longitude, latitude, elevation [m], UTC offset in hours).  
-- `date` (*str*): Date in 'YYYY-MM-DD' format.  
-- `moon` (*bool, optional*): Whether to plot the Moon's altitude. Default is `True`.  
-- `time_range` (*tuple of str, optional*): Start and end time (UTC) in 'HH:MM' format. If `None`, uses sunset to sunrise. Default is `None`.  
-- `loctitle` (*str, optional*): Title of the location to be displayed in the plot. If `None`, the coordinates will be used. Default is `None`.  
-- `notshow` (*tuple of str, optional*): Tuple of strings specifying which information to exclude from the title. If `"all"` is provided, the title is not shown at all. Possible values include `"location"` and `"date"`. Default is `None` (all information included).
-
-**Returns**:  
-- (*None*): The function generates a plot of the altitude (in degrees) of the specified celestial object (and optionally the Moon) as a function of time (UTC). 
-
-**Example**:  
-```python
->>> staralt("Vega", (11.0, 43.0, 500, 2), "2025-06-15", moon=True, time_range=("18:00", "06:00"), loctitle="My Observatory")
-```
----
-
 ## `LabToolbox.utils.convert`
 
 **Description**:  
