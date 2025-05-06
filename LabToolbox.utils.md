@@ -177,4 +177,20 @@ Plot the altitude (elevation) of a celestial object over the course of a night, 
 ```
 ---
 
+## `LabToolbox.utils.convert`
+
+**Description**:  
+
+> **Note**: Coming in future updates!
+
+**Parameters**: 
+
+**Returns**:
+
+**Example**: 
+```python
+>>> 
+```
+---
+
 This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
