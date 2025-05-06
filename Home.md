@@ -26,14 +26,6 @@ The `LabToolbox` package is organized into several modules, each tailored to spe
 
 Each module is documented in detail, with descriptions of functions, parameters, return values, and usage notes. Navigate to the respective module pages for comprehensive information.
 
-## Getting Started
-
-To begin using `LabToolbox`, ensure you have Python installed along with the required dependencies (`numpy`, `scipy`, `matplotlib`, etc.). You can install `LabToolbox` via pip or by cloning the repository from GitHub.
-
-```bash
-pip install LabToolbox
-```
-
 ## Contributing
 
 `LabToolbox` is an open-source project, and contributions are welcome! If you encounter issues, have suggestions for new features, or want to contribute code, please visit the [GitHub repository](https://github.com/giusesorrentino/LabToolbox).
