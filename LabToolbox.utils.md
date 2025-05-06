@@ -189,7 +189,10 @@ Plot the altitude (elevation) of a celestial object over the course of a night, 
 
 **Example**: 
 ```python
->>> 
+>>> convert(22.3, "GeV g", "TeV kg")
+Input:  22.3 [GeV g]
+Output: 2.23e-05 [TeV kg]
+np.float64(2.23e-05)
 ```
 ---
 
