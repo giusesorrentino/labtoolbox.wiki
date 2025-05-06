@@ -35,9 +35,9 @@ Performs a linear fit (Weighted Least Squares or Ordinary Least Squares) on expe
 - `chi2_red` (*float*): Reduced chi-square value.  
 - `p_value` (*float*): Fit p-value (probability that the observed chi-square is compatible with the model).
 
-**Notes**:  
-- The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.  
-- LaTeX formatting is embedded in the strings used to display the units of `m` and `c`; manual `$...$` is not required.  
+> **Notes**:
+> - The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.  
+> - LaTeX formatting is embedded in the strings used to display the units of `m` and `c`; manual `$...$` is not required.  
 
 ---
 
@@ -73,8 +73,7 @@ Performs a general-purpose fit of multi-parameter functions to experimental data
 - `chi2_red` (*float*): Reduced chi-square value.  
 - `p_value` (*float*): Fit p-value (probability that the observed chi-square is compatible with the model).
 
-**Notes**:  
-The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.
+> **Note**: The values of `xscale` and `yscale` affect only the axis scaling in the plot and do not impact the fitting computation, which uses the original input data.
 
 ---
 
