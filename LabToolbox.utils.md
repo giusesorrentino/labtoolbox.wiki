@@ -104,7 +104,7 @@ Automatically formats a value and its uncertainty into a LaTeX-compatible string
 - `scale` (*int, optional*): Scaling factor (e.g., `10**scale`). Defaults to `0`.
 
 **Returns**:  
-- (*str*): Formatted string in LaTeX syntax (e.g., `(1.23 \pm 0.04) m`).
+- (*str*): Formatted string in LaTeX syntax (e.g., `(1.23 ± 0.04) m`).
 
 ---
 
