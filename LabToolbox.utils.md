@@ -157,7 +157,7 @@ Generates an array of random noise samples from a normal distribution.
 **Description**:  
 Plot the altitude (elevation) of a celestial object over the course of a night, with optional plotting of the Moon's altitude and illumination. The function uses `astropy` to compute the altitude of the target object and the Moon (if enabled) for a specified location and date, generating a visualization of their elevation as a function of time.
 
-**Available in future updates!**
+> **Note**: Coming in future updates!
 
 **Parameters**:  
 - `obj` (*str*): Name or IAU identifier of the target object (resolvable via `astropy`).  
