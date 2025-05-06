@@ -37,8 +37,7 @@ Propagates uncertainty from input arrays to a generic function using the `uncert
 - `f_uncertainties` (*numpy.ndarray*): Propagated uncertainties on the output function for each point `j`.  
 - `confidence_bands` (*tuple of numpy.ndarray*): Lower and upper confidence bands for each point `j`.
 
-**Notes**:  
-See the external library documentation at [this link](https://github.com/yiorgoskost/Uncertainty-Propagation/tree/master) for further details on the `uncertainty_class` implementation.
+> **Note**: See the external library documentation at [this link](https://github.com/yiorgoskost/Uncertainty-Propagation/tree/master) for further details on the `uncertainty_class` implementation.
 
 ---
 
