@@ -8,7 +8,8 @@ Plots the histogram of a dataset and assess its Gaussianity using statistical in
 **Parameters**:  
 - `data` (*array-like*): Numerical data representing the variable of interest.  
 - `data_err` (*array-like or None*): Array of uncertainties associated with each element of `data`. If `None`, uncertainties are not included in the computation of the effective standard deviation.  
-- `scale` (*int, optional*): Scaling exponent for `data` and `sigma_data` (default is `0`). For example, `scale = -2` rescales the inputs by `10**2`.  
+- `scale` (*int, optional*): Scaling exponent for `data` and `sigma_data` (default is `0`). For example, `scale = -2` rescales the inputs by `10**2`.
+- `bins` (*int or str, optional*): Number of bins or binning strategy passed to `matplotlib.pyplot.hist`. If `None`, uses `"auto"`.
 - `label` (*str, optional*): Label for the x-axis, typically the name of the variable.  
 - `unit` (*str, optional*): Unit of measurement for the x-axis variable (e.g., "cm"). If provided, it will be displayed in the axis label and summary output.
 
@@ -43,7 +44,7 @@ Analyzes and visualizes the residuals of a fit, including histogram, Gaussianity
 - `data_err` (*array-like*): Uncertainties associated with each data point in `data`.  
 - `scale` (*int, optional*): Scaling exponent applied to all quantities (e.g., `scale = -2` scales meters to centimeters). Default is `0`.  
 - `unit` (*str, optional*): Unit of measurement of the data (e.g., `"cm"` or `"s"`). Used for labeling axes. Default is an empty string.  
-- `bin` (*int or str, optional*): Number of bins or binning strategy passed to `matplotlib.pyplot.hist`. If `None`, uses `"auto"`.  
+- `bins` (*int or str, optional*): Number of bins or binning strategy passed to `matplotlib.pyplot.hist`. If `None`, uses `"auto"`.  
 - `confidence` (*float, optional*): Confidence factor for visualizing bounds (e.g., `confidence = 2` draws ±2σ bounds). Default is `2`.  
 - `norm` (*bool, optional*): If `True`, residuals in the upper panel will be normalized. Default is `False`.
 
