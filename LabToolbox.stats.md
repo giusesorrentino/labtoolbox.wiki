@@ -3,7 +3,7 @@ This module provides statistical analysis tools, including histogram generation 
 ## `LabToolbox.stats.histogram`
 
 **Description**:  
-Plot the histogram of a dataset and assess its Gaussianity using statistical indicators and a Shapiro-Wilk test. The function visualizes the empirical distribution, overlays a Gaussian curve, and reports mean, standard deviation, skewness, kurtosis, and a normality test p-value.
+Plots the histogram of a dataset and assess its Gaussianity using statistical indicators and a Shapiro-Wilk test. The function visualizes the empirical distribution, overlays a Gaussian curve, and reports mean, standard deviation, skewness, kurtosis, and a normality test p-value.
 
 **Parameters**:  
 - `data` (*array-like*): Numerical data representing the variable of interest.  
@@ -35,7 +35,7 @@ Plot the histogram of a dataset and assess its Gaussianity using statistical ind
 ## `LabToolbox.stats.analyze_residuals`
 
 **Description**:  
-Analyze and visualize the residuals of a fit, including histogram, Gaussianity test, and autocorrelation test (Durbin-Watson statistic). The function plots residuals with uncertainty bands and provides statistical metrics.
+Analyzes and visualizes the residuals of a fit, including histogram, Gaussianity test, and autocorrelation test (Durbin-Watson statistic). The function plots residuals with uncertainty bands and provides statistical metrics.
 
 **Parameters**:  
 - `data` (*array-like*): Measured data points.  
@@ -65,7 +65,7 @@ Analyze and visualize the residuals of a fit, including histogram, Gaussianity t
 ## `LabToolbox.stats.samples`
 
 **Description**:  
-Generate synthetic data from common probability distributions, supporting a variety of statistical models for simulation purposes.
+Generates synthetic data from common probability distributions, supporting a variety of statistical models for simulation purposes.
 
 **Parameters**:  
 - `n` (*int*): Number of data points to generate.  
