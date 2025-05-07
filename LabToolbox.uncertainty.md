@@ -8,7 +8,7 @@ Computes uncertainty propagation via numerical derivatives for a given function,
 **Parameters**:  
 - `f` (*callable*): Function `f(x1, ..., xn; a1, ..., am)` that returns an array of shape `(N,)`, where `x1, ..., xn` are input variables and `a1, ..., am` are optional constant parameters.  
 - `x_val` (*list of np.ndarray*): List of input arrays `x1, ..., xn`, each with shape `(N,)` representing the independent variables.  
-- `x_err` (*list of np.ndarray*): List of uncertainty arrays corresponding to each `x_i`, with shape `(N,)` matching the corresponding `x_vars` array.  
+- `x_err` (*list of np.ndarray*): List of uncertainty arrays corresponding to each `x_i`, with shape `(N,)` matching the corresponding `x_val` array.  
 - `params` (*tuple, optional*): Tuple of constant parameters `(a1, ..., am)` to be passed to the function. Defaults to an empty tuple `()`.
 
 **Returns**:  
