@@ -24,7 +24,7 @@ Plots the histogram of a dataset and assess its Gaussianity using statistical in
 ```python
 >>> x = np.random.normal(loc=5, scale=0.2, size=100)
 >>> sigmax = np.full_like(x, 0.05)
->>> histogram(x, sigmax, scale=-2, label="Length", unit="cm")
+>>> hist(x, sigmax, scale=-2, label="Length", unit="cm")
 ```
 
 > **Notes**:  
