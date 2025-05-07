@@ -60,7 +60,7 @@ Estimates the propagated uncertainty on a function of `N` variables using Monte 
 **Example**:  
 ```python
 >>> def f(x, y): return x * y
->>> montecarlo_uncertainty(f, [2.0, 3.0], [0.1, 0.2])
+>>> montecarlo(f, [2.0, 3.0], [0.1, 0.2])
 (6.00..., 0.42...)
 ```
 ---
