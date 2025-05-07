@@ -1,20 +1,20 @@
 This module provides statistical analysis tools, including histogram generation with Gaussianity tests, residual analysis, synthetic data generation, outlier removal, and Bayesian parameter estimation using MCMC methods. It integrates with libraries such as `numpy`, `matplotlib`, `scipy`, `statsmodels`, `emcee`, and `lmfit`.
 
-## `LabToolbox.stats.histogram`
+## `LabToolbox.stats.hist`
 
 **Description**:  
 Plots the histogram of a dataset and assess its Gaussianity using statistical indicators and a Shapiro-Wilk test. The function visualizes the empirical distribution, overlays a Gaussian curve, and reports mean, standard deviation, skewness, kurtosis, and a normality test p-value.
 
 **Parameters**:  
 - `data` (*array-like*): Numerical data representing the variable of interest.  
-- `sigma_data` (*array-like or None*): Array of uncertainties associated with each element of `data`. If `None`, uncertainties are not included in the computation of the effective standard deviation.  
+- `data_err` (*array-like or None*): Array of uncertainties associated with each element of `data`. If `None`, uncertainties are not included in the computation of the effective standard deviation.  
 - `scale` (*int, optional*): Scaling exponent for `data` and `sigma_data` (default is `0`). For example, `scale = -2` rescales the inputs by `10**2`.  
 - `label` (*str, optional*): Label for the x-axis, typically the name of the variable.  
 - `unit` (*str, optional*): Unit of measurement for the x-axis variable (e.g., "cm"). If provided, it will be displayed in the axis label and summary output.
 
 **Returns**:  
 - `mean` (*float*): Arithmetic mean of the scaled data.  
-- `sigma` (*float*): Effective standard deviation of the distribution, accounting for both the empirical spread and uncertainties (if provided).  
+- `std` (*float*): Effective standard deviation of the distribution, accounting for both the empirical spread and uncertainties (if provided).  
 - `skewness` (*float*): Skewness of the distribution.  
 - `kurtosis` (*float*): Excess kurtosis (fourth standardized moment minus 3) of the distribution.  
 - `p_value` (*float*): p-value from the Shapiro-Wilk test for normality.
@@ -27,8 +27,8 @@ Plots the histogram of a dataset and assess its Gaussianity using statistical in
 ```
 
 > **Notes**:  
-> - The effective standard deviation is computed as $\sqrt{\text{data.std()}^2 + \sum \text{sigma data}^2 / \text{len(data)}}$ if `sigma_data` is provided.  
-> - The function rescales both `data` and `sigma_data` by $10^\text{scale}$ for display purposes, but all statistics are computed on the scaled data.
+> - The effective standard deviation is computed as $\sqrt{\text{data.std()}^2 + \sum \text{data err}^2 / \text{len(data)}}$ if `data_err` is provided.  
+> - The function rescales both `data` and `data_err` by $10^\text{scale}$ for display purposes, but all statistics are computed on the scaled data.
 > - The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
 -----
 
@@ -40,7 +40,7 @@ Analyzes and visualizes the residuals of a fit, including histogram, Gaussianity
 **Parameters**:  
 - `data` (*array-like*): Measured data points.  
 - `expected_data` (*array-like*): Expected values to compare with `data` (e.g., from a model, theoretical prediction, or fit).  
-- `sigma_data` (*array-like*): Uncertainties (standard deviations) associated with each data point in `data`.  
+- `data_err` (*array-like*): Uncertainties associated with each data point in `data`.  
 - `scale` (*int, optional*): Scaling exponent applied to all quantities (e.g., `scale = -2` scales meters to centimeters). Default is `0`.  
 - `unit` (*str, optional*): Unit of measurement of the data (e.g., `"cm"` or `"s"`). Used for labeling axes. Default is an empty string.  
 - `bin` (*int or str, optional*): Number of bins or binning strategy passed to `matplotlib.pyplot.hist`. If `None`, uses `"auto"`.  
@@ -57,7 +57,7 @@ Analyzes and visualizes the residuals of a fit, including histogram, Gaussianity
 
 > **Notes**:  
 > - The residuals are computed as $\text{resid} = \text{data} - \text{expected data}$, and scaled by $10^\text{scale}$.  
-> - The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{sigma data}^2 / \text{len(sigma data)}}$.   
+> - The standard deviation is computed as $\sqrt{\text{resid.std()}^2 + \sum \text{data err}^2 / \text{len(data err)}}$.   
 > - The normal distribution is referred to as $\mathcal{N}(\mu, \sigma^2)$.  
 
 ---
@@ -121,7 +121,7 @@ Performs a Bayesian analysis using the `emcee` package to fit a user-defined mod
 **Parameters**:  
 - `x` (*array-like*): Measured values for the independent variable.  
 - `y` (*array-like*): Measured values for the dependent variable (to be fitted to the model).  
-- `sy` (*array-like*): Uncertainties on the measurements of the dependent variable.  
+- `y_err` (*array-like*): Uncertainties on the measurements of the dependent variable.  
 - `f` (*function*): Model function to be fitted to the data. The function must accept an independent variable `x` as first argument and free parameters as subsequent arguments.  
 - `p0` (*list*): Initial guess for the model parameters. Example: `[a0, b0, c0]`, where each value is the initial estimate of a parameter.  
 - `burn` (*int, optional*): Number of burn-in steps to discard from the beginning of each MCMC chain (default: 1000).  
