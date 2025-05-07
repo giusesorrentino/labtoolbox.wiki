@@ -5,7 +5,7 @@ This module provides functions for signal processing and analysis, including pow
 ## `LabToolbox.signals.power_spectrum`
 
 **Description**:  
-Compute and plot the power spectrum or power spectral density (PSD) of a real-valued discrete signal. The function supports normalization, logarithmic scaling, and unit customization, making it suitable for analyzing periodic or noisy data.
+Computes and plots the power spectrum or power spectral density (PSD) of a real-valued discrete signal. The function supports normalization, logarithmic scaling, and unit customization, making it suitable for analyzing periodic or noisy data.
 
 **Parameters**:  
 - `t` (*array_like*): Time array corresponding to the samples of the signal.  
@@ -55,7 +55,7 @@ Computes the discrete Fourier series approximation of a sampled function, option
 ## `LabToolbox.signals.fourier_series`
 
 **Description**:  
-Compute the Fourier series approximation of a continuous function $f(x)$ over a specified interval, with optional plotting of the original and approximated functions.
+Computes the Fourier series approximation of a continuous function $f(x)$ over a specified interval, with optional plotting of the original and approximated functions.
 
 **Parameters**:  
 - `f` (*callable*): Function to approximate.  
@@ -82,7 +82,7 @@ Compute the Fourier series approximation of a continuous function $f(x)$ over a 
 ## `LabToolbox.signals.harmonic`
 
 **Description**:  
-Identify the dominant harmonics present in a real-valued signal by computing the FFT and detecting peaks in the amplitude spectrum. This function does not reconstruct the time-domain components but reports the strongest harmonics.
+Identifies the dominant harmonics present in a real-valued signal by computing the FFT and detecting peaks in the amplitude spectrum. This function does not reconstruct the time-domain components but reports the strongest harmonics.
 
 **Parameters**:  
 - `t` (*array_like*): Time array.  
@@ -98,7 +98,7 @@ Identify the dominant harmonics present in a real-valued signal by computing the
 ## `LabToolbox.signals.decompose`
 
 **Description**:  
-Reconstruct specified sinusoidal components from a real-valued signal using linear least squares to fit the time-domain data to a sum of sinusoids at given frequencies.
+Reconstructs specified sinusoidal components from a real-valued signal using linear least squares to fit the time-domain data to a sum of sinusoids at given frequencies.
 
 **Parameters**:  
 - `t` (*array_like*): Time array.  
