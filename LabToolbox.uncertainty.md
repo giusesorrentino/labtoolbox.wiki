@@ -7,13 +7,13 @@ Computes uncertainty propagation via numerical derivatives for a given function,
 
 **Parameters**:  
 - `f` (*callable*): Function `f(x1, ..., xn; a1, ..., am)` that returns an array of shape `(N,)`, where `x1, ..., xn` are input variables and `a1, ..., am` are optional constant parameters.  
-- `x_vars` (*list of np.ndarray*): List of input arrays `x1, ..., xn`, each with shape `(N,)` representing the independent variables.  
-- `sigma_x` (*list of np.ndarray*): List of uncertainty arrays corresponding to each `x_i`, with shape `(N,)` matching the corresponding `x_vars` array.  
+- `x_val` (*list of np.ndarray*): List of input arrays `x1, ..., xn`, each with shape `(N,)` representing the independent variables.  
+- `x_err` (*list of np.ndarray*): List of uncertainty arrays corresponding to each `x_i`, with shape `(N,)` matching the corresponding `x_vars` array.  
 - `params` (*tuple, optional*): Tuple of constant parameters `(a1, ..., am)` to be passed to the function. Defaults to an empty tuple `()`.
 
 **Returns**:  
-- `f_vals` (*np.ndarray*): Central values of the function, shape `(N,)`.  
-- `f_std` (*np.ndarray*): Propagated uncertainty, shape `(N,)`.
+- `f_val` (*np.ndarray*): Central values of the function, shape `(N,)`.  
+- `f_err` (*np.ndarray*): Propagated uncertainty, shape `(N,)`.
 
 ---
 
@@ -26,8 +26,8 @@ Propagates uncertainty from input arrays to a generic function using the `uncert
 - `func` (*callable*): The base function, in the form `f(x, a)` where:  
   - `x` is a vector of variables.  
   - `a` is a vector of optional parameters.  
-- `x_arrays` (*list of numpy.ndarray*): List containing the input variable arrays `[x1, x2, ..., xn]`. Each `xi` must have the same length.  
-- `uncertainties` (*list or numpy.ndarray*): List of uncertainties for each variable, or a full covariance matrix. If a list of uncertainties `sigma` is provided, a diagonal covariance matrix is constructed.  
+- `x_val` (*list of numpy.ndarray*): List containing the input variable arrays `[x1, x2, ..., xn]`. Each `xi` must have the same length.  
+- `x_err` (*list or numpy.ndarray*): List of uncertainties for each variable, or a full covariance matrix. If a list of uncertainties `sigma` is provided, a diagonal covariance matrix is constructed.  
 - `params` (*list or numpy.ndarray, optional*): List or array of constant parameters `[a1, a2, ..., am]`. Defaults to `None`.  
 - `method` (*str, optional*): The uncertainty propagation method (`'Delta'` or `'Monte_Carlo'`). Defaults to `'Delta'`.  
 - `MC_sample_size` (*int, optional*): Sample size for the Monte Carlo method. Defaults to `10000`.
@@ -48,8 +48,8 @@ Estimates the propagated uncertainty on a function of `N` variables using Monte 
 
 **Parameters**:  
 - `func` (*callable*): The function to evaluate. Must accept the same number of arguments as the length of `values`.  
-- `values` (*array-like*): Central values of the input variables. Must be of the same length as `uncertainties`.  
-- `uncertainties` (*array-like*): Standard deviations (1-sigma uncertainties) of the input variables.  
+- `value` (*array-like*): Central values of the input variables. Must be of the same length as `uncertainties`.  
+- `err` (*array-like*): Standard deviations (1-sigma uncertainties) of the input variables.  
 - `N` (*int, optional*): Number of Monte Carlo samples to generate. Defaults to `10000`.  
 - `seed` (*int or None, optional*): Seed for the random number generator, for reproducibility. Defaults to `None`.
 
