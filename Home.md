@@ -1,39 +1,61 @@
 # LabToolbox Wiki
 
-Welcome to the **LabToolbox Wiki**, the official documentation for the `LabToolbox` Python package. This package is designed to streamline data analysis and visualization tasks, with a particular focus on experimental physics and related scientific fields. It provides a comprehensive suite of tools for curve fitting, uncertainty propagation, signal processing, statistical analysis, and plotting, making it an invaluable resource for researchers, students, and professionals.
+Welcome to the **LabToolbox Wiki**, the official documentation hub for the LabToolbox Python package.  
 
-## Overview
-
-`LabToolbox` is built to simplify complex data analysis workflows by offering robust, user-friendly functions that integrate seamlessly with popular scientific Python libraries such as `numpy`, `scipy`, `matplotlib`, `statsmodels`, `emcee`, and `lmfit`. The package emphasizes precision and flexibility, supporting tasks such as:
-
-- **Curve Fitting**: Perform weighted least squares (WLS) and ordinary least squares (OLS) regression, as well as general-purpose model fitting and bootstrap analysis.
-- **Data Formatting and Visualization**: Create LaTeX-compatible tables, format results with proper significant figures, and produce publication-quality plots.
-- **Signal Processing**: Analyze signals with power spectrum computation, Fourier series approximations, and harmonic decomposition.
-- **Statistical Analysis**: Generate histograms, assess Gaussianity, analyze residuals, remove outliers, and perform Bayesian parameter estimation with MCMC.
-- **Uncertainty Propagation**: Compute uncertainties using numerical derivatives, Monte Carlo simulations, or advanced methods via the `uncertainty_class` library.
-
-Whether you're fitting experimental data, propagating uncertainties, or analyzing periodic signals, `LabToolbox` provides the tools you need to achieve accurate and reproducible results.
-
-## Modules
-
-The `LabToolbox` package is organized into several modules, each tailored to specific analysis tasks:
-
-- **`fit.py`**: Tools for linear and non-linear curve fitting, including WLS, OLS, and bootstrap methods.
-- **`signals.py`**: Signal processing tools for power spectrum analysis, Fourier series approximations, and harmonic decomposition.   
-- **`stats.py`**: Statistical analysis functions for histogram generation, residual analysis, synthetic data generation, outlier removal, and Bayesian inference.
-- **`uncertainty.py`**: Functions for uncertainty propagation using numerical derivatives, Monte Carlo simulations, and external libraries.  
-- **`utils.py`**: Utility functions for statistical calculations, data formatting, and LaTeX table generation.   
-
-Each module is documented in detail, with descriptions of functions, parameters, return values, and usage notes. Navigate to the respective module pages for comprehensive information.
-
-## Contributing
-
-`LabToolbox` is an open-source project, and contributions are welcome! If you encounter issues, have suggestions for new features, or want to contribute code, please visit the [GitHub repository](https://github.com/giusesorrentino/LabToolbox).
-
-## Contact
-
-For questions, bug reports, or feature requests, please open an issue on the GitHub repository or contact the maintainers at [sorrentinogiuse@icloud.com](mailto:sorrentinogiuse@icloud.com).
+This library is designed to streamline data analysis and visualization tasks, with a particular focus on **experimental physics** and related scientific fields. It offers a comprehensive suite of functions for **curve fitting**, **uncertainty propagation**, **signal processing**, **statistical analysis**, and **scientific plotting**, making it an invaluable resource for students, researchers, and professionals alike.
 
 ---
 
-This wiki is continuously updated to reflect the latest features and improvements in `LabToolbox`. Explore the module documentation to discover the full capabilities of the package, and happy analyzing!
+## Overview
+
+LabToolbox is built to simplify complex data analysis workflows by offering robust and user-friendly functions that integrate seamlessly with widely used scientific Python libraries such as NumPy, SciPy and Matplotlib.
+
+The package emphasizes **precision**, **clarity**, and **flexibility**, and includes tools for:
+
+- **Curve Fitting**  
+  Perform linear regression (WLS and OLS), model-based fitting with error propagation, confidence bands, bootstrap resampling, and residual diagnostics.
+
+- **Data Formatting and Visualization**  
+  Generate LaTeX-compatible tables, format measurement results with correct significant digits and units, and create publication-ready plots.
+
+- **Signal Processing**  
+  Analyze signals with tools for computing power spectrum, discrete and continuous Fourier series, harmonic content detection, and signal decomposition.
+
+- **Statistical Analysis**  
+  Generate histograms, assess skewness and kurtosis, test normality, visualize and analyze residuals, remove outliers, and perform likelihood/posterior estimation.
+
+- **Uncertainty Propagation**  
+  Quantify uncertainties using the [uncertainty_class](https://github.com/yiorgoskost/Uncertainty-Propagation/tree/master) package.
+
+---
+
+## Getting Started
+
+To get started, visit the [Installation Instructions](https://github.com/giusesorrentino/LabToolbox#installation) section of the README. You can install the package using `pip`, or clone the repository directly from GitHub.
+
+Once installed, explore the modules listed in this Wiki for complete documentation, examples, and guidance on how to use each function.
+
+---
+
+## Documentation Structure
+
+This wiki is organized by module. Each page corresponds to a specific module of LabToolbox and includes:
+
+- A short module overview  
+- A list of available functions  
+- Detailed documentation for each function, including:
+  - Parameters and return values
+  - Examples of usage
+  - Notes on edge cases or implementation details
+
+---
+
+## Contributing and Feedback
+
+If you have questions, spot bugs, or want to suggest improvements, feel free to [open an issue](https://github.com/giusesorrentino/LabToolbox/issues). Feedback and contributions are always welcome — this project is intended as a collaborative and evolving tool for the scientific community.
+
+---
+
+This wiki is continuously updated to reflect the latest features and improvements in LabToolbox. Explore the documentation to discover the full capabilities of the package!
+
+— *Giuseppe Sorrentino*
