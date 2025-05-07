@@ -8,8 +8,8 @@ Performs a linear fit (Weighted Least Squares or Ordinary Least Squares) on expe
 **Parameters**:  
 - `x` (*array-like*): Values of the independent variable.  
 - `y` (*array-like*): Values of the dependent variable.  
-- `sy` (*array-like*): Uncertainties associated with `y` values.  
-- `sx` (*array-like, optional*): Uncertainties associated with `x` values. Defaults to `None`.  
+- `y_err` (*array-like*): Uncertainties associated with `y` values.  
+- `x_err` (*array-like, optional*): Uncertainties associated with `x` values. Defaults to `None`.  
 - `fitmodel` (*str, optional*): Fitting model, either `"wls"` (Weighted Least Squares) or `"ols"` (Ordinary Least Squares). Defaults to `"wls"`.  
 - `xlabel` (*str, optional*): Label for the x-axis, including units in square brackets (e.g., `"x [m]"`). Defaults to `"x [ux]"`.  
 - `ylabel` (*str, optional*): Label for the y-axis, including units in square brackets (e.g., `"y [s]"`). Defaults to `"y [uy]"`.  
@@ -22,7 +22,8 @@ Performs a linear fit (Weighted Least Squares or Ordinary Least Squares) on expe
 - `m_units` (*str, optional*): Unit of measurement for `m` (e.g., `"m/s"`), ensuring consistency with `x`, `y`, and scale factors. Defaults to `""`.  
 - `c_units` (*str, optional*): Unit of measurement for `c`, ensuring consistency with `x`, `y`, and scale factors. Defaults to `""`.  
 - `confidence` (*int, optional*): Residual confidence interval to display, i.e., `[-confidence, +confidence]`. Defaults to `2`.  
-- `confidencerange` (*bool, optional*): If `True`, shows the 1σ uncertainty band around the fit line. Defaults to `True`.  
+- `confidencerange` (*bool, optional*): If `True`, shows the 1σ uncertainty band around the fit line. Defaults to `True`.
+- `log` (*str, optional*): If set to `'x'` or `'y'`, the corresponding axis is plotted on a logarithmic scale; if `'xy'`, both axes. Defaul is `None`.  
 - `residuals` (*bool, optional*): If `True`, adds an upper panel showing fit residuals. Defaults to `True`.  
 - `norm` (*bool, optional*): If `True`, residuals in the upper panel will be normalized by uncertainties. Defaults to `True`.  
 - `result` (*bool, optional*): If `True`, prints the output of the fit (e.g., `wls_fit` or `ols_fit`) to the screen. Defaults to `False`.
@@ -49,10 +50,10 @@ Performs a general-purpose fit of multi-parameter functions to experimental data
 **Parameters**:  
 - `x` (*array-like*): Measured values of the independent variable.  
 - `y` (*array-like*): Measured values of the dependent variable.  
-- `sy` (*array-like*): Uncertainties associated with the dependent variable.  
+- `y_err` (*array-like*): Uncertainties associated with the dependent variable.  
 - `f` (*function*): Function of one variable (first argument of `f`) with `N` free parameters.  
 - `p0` (*list*): Initial guess for the model parameters, in the form `[a, ..., z]`.  
-- `sx` (*array-like, optional*): Uncertainties associated with the independent variable. Defaults to `None`.  
+- `x_err` (*array-like, optional*): Uncertainties associated with the independent variable. Defaults to `None`.  
 - `xlabel` (*str, optional*): Label (and units) for the independent variable. Defaults to `"x [ux]"`.  
 - `ylabel` (*str, optional*): Label (and units) for the dependent variable. Defaults to `"y [uy]"`.  
 - `showlegend` (*bool, optional*): If `True`, displays a legend with the reduced chi-square and p-value in the plot. Defaults to `True`.  
@@ -69,7 +70,7 @@ Performs a general-purpose fit of multi-parameter functions to experimental data
 
 **Returns**:  
 - `popt` (*array-like*): Array of optimal parameters estimated from the fit.  
-- `errors` (*array-like*): Uncertainties on the optimal parameters.  
+- `perr` (*array-like*): Uncertainties on the optimal parameters.  
 - `chi2_red` (*float*): Reduced chi-square value.  
 - `p_value` (*float*): Fit p-value (probability that the observed chi-square is compatible with the model).
 
@@ -86,7 +87,7 @@ Performs a bootstrap analysis of the fit to estimate the parameter distributions
 - `func` (*callable*): Model function to be fitted, in the form `func(x, *params)`.  
 - `xdata` (*array_like*): Independent data (x-values).  
 - `ydata` (*array_like*): Dependent data (y-values).  
-- `sigma_y` (*array_like, optional*): Uncertainties associated with `ydata`. If provided, a weighted fit will be performed. Defaults to `None`.  
+- `y_err` (*array_like, optional*): Uncertainties associated with `ydata`. If provided, a weighted fit will be performed. Defaults to `None`.  
 - `p0` (*array_like, optional*): Initial guess for the fit parameters. Defaults to `None`.  
 - `punits` (*list of str, optional*): List of strings specifying the units of each parameter. Use an empty string `""` for dimensionless parameters. Defaults to `None`.  
 - `n_iter` (*int, optional*): Number of bootstrap iterations. Defaults to `1000`.  
