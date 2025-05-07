@@ -1,6 +1,6 @@
 This module provides functions for propagating uncertainties in experimental data using numerical methods, Monte Carlo simulations, and integration with the `uncertainty_class` library. It is designed to handle both single-point and array-based calculations with various uncertainty propagation techniques.
 
-## `LabToolbox.uncertainty.uncertainty_diff`
+## `LabToolbox.uncertainty.numerical`
 
 **Description**:  
 Computes uncertainty propagation via numerical derivatives for a given function, evaluating the partial derivatives at each point using a central difference approximation. This method is suitable for functions with multiple input variables and optional parameters.
@@ -41,7 +41,7 @@ Propagates uncertainty from input arrays to a generic function using the `uncert
 
 ---
 
-## ` LabToolbox.uncertainty.montecarlo_uncertainty`
+## ` LabToolbox.uncertainty.montecarlo`
 
 **Description**:  
 Estimates the propagated uncertainty on a function of `N` variables using Monte Carlo simulation. This method samples input variables from normal distributions and evaluates the function to compute mean and standard deviation.
