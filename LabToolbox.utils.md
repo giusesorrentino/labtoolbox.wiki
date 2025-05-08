@@ -116,10 +116,6 @@ Converts a physical quantity between units, supporting SI prefixes, non-SI units
 **Returns**:  
 - (*float*): The value converted to the target unit.
 
-**Raises**:  
-- `UnitConversionError`: If the conversion between `from_unit` and `to_unit` is not possible (e.g., incompatible physical dimensions).  
-- `ValueError`: If either `from_unit` or `to_unit` is invalid or not recognized.
-
 **Example**:  
 ```python
 >>> convert(1000, "erg", "J")
