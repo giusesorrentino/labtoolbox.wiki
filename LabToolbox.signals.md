@@ -2,30 +2,6 @@ This module provides functions for signal processing and analysis, including pow
 
 > **Note**: Coming in future updates!
 
-## `LabToolbox.signals.power_spectrum`
-
-**Description**:  
-Computes and plots the power spectrum or power spectral density (PSD) of a real-valued discrete signal. The function supports normalization, logarithmic scaling, and unit customization, making it suitable for analyzing periodic or noisy data.
-
-**Parameters**:  
-- `t` (*array_like*): Time array corresponding to the samples of the signal.  
-- `y` (*array_like*): Input signal, assumed to be real and sampled at times given by `t`.  
-- `interval` (*tuple of float or None, optional*): The interval $(a, b)$ over which to view the plot. Default is `None`.  
-- `xscale` (*int, optional*): If non-zero, rescale frequency axis by $10^{\text{xscale}}$ and update label. Default is `0`.  
-- `yscale` (*int, optional*): If non-zero, rescale y-axis by $10^{\text{yscale}}$ and update label. Default is `0`.  
-- `normalize` (*bool, optional*): If `True`, normalize the spectrum so that its sum equals 1. Default is `True`.  
-- `logscale` (*bool, optional*): If `True`, display the power in log scale (dB). Default is `True`.  
-- `density` (*bool, optional*): If `True`, return the PSD (power per Hz). Default is `False`.  
-- `unit` (*str, optional*): Physical unit of the signal (e.g., "V", "A", "counts"). This will appear (squared) in the y-axis label when `logscale = False`. Default is `""`.
-
-**Returns**:  
-- `freqs` (*ndarray*): Array of frequencies (Hz).  
-- `power` (*ndarray*): Power spectrum or PSD (normalized if `normalize=True`).
-
-> **Note**: LaTeX formatting is already embedded in the strings used to display the units of the y-axis. You do not need to use `"$...$"`.
-
----
-
 ## `LabToolbox.signals.dfs`
 
 **Description**:  
