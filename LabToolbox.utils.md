@@ -40,9 +40,9 @@ Formats values and their uncertainties into LaTeX-compatible strings of the form
 **Example**:  
 ```python
 >>> format_str(1.23456, 0.04321)
-'$1.23 \\pm 0.04$'
+'$1.235 \\pm 0.043$'
 >>> format_str([1.23456, 2.345], [0.04321, 0.012])
-['$1.23 \\pm 0.04$', '$2.35 \\pm 0.01$']
+['$1.235 \\pm 0.043$', '$2.355 \\pm 0.012$']
 >>> format_str(5.0, 0.0)
 '$5.0$'
 ```
