@@ -106,8 +106,6 @@ Generates an array of random noise samples from a normal distribution.
 **Description**:  
 Converts a physical quantity between units, supporting SI prefixes, non-SI units, and compound units. The function uses `astropy.units` to handle unit conversions, providing accurate transformations and informative output.
 
-> **Note**: Coming in future updates!
-
 **Parameters**:  
 - `value` (*float or int*): Numerical value to be converted.  
 - `from_unit` (*str*): Unit of the input quantity (e.g., `'erg'`, `'km/s'`, `'eV/Å^3'`).  
