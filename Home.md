@@ -4,6 +4,14 @@ Welcome to the **LabToolbox Wiki**, the official documentation hub for the LabTo
 
 This library is designed to streamline data analysis and visualization tasks, with a particular focus on **experimental physics** and related scientific fields. It offers a comprehensive suite of functions for **curve fitting**, **uncertainty propagation**, **signal processing**, **statistical analysis**, and **scientific plotting**, making it an invaluable resource for students, researchers, and professionals alike.
 
+### Important Note
+
+As of version 3.1.0, the library must be imported using lowercase:
+```python
+import labtoolbox
+```
+The previous form with capitalization (`import LabToolbox`) is no longer supported.
+
 ---
 
 ## Overview
