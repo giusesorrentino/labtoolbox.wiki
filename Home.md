@@ -6,7 +6,7 @@ This library is designed to streamline data analysis and visualization tasks, wi
 
 ### Important Note
 
-As of version 3.1.0, the library must be imported using lowercase:
+As of version 3.1.0 (coming soon), the library must be imported using lowercase:
 ```python
 import labtoolbox
 ```
