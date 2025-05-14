@@ -22,9 +22,10 @@ Plots the histogram of a dataset and assess its Gaussianity using statistical in
 
 **Example**:  
 ```python
+>>> import LabToolbox as lab
 >>> x = np.random.normal(loc=5, scale=0.2, size=100)
 >>> sigmax = np.full_like(x, 0.05)
->>> hist(x, sigmax, scale=-2, label="Length", unit="cm")
+>>> lab.stats.hist(x, sigmax, scale=-2, label="Length", unit="cm")
 ```
 
 > **Notes**:  
@@ -138,12 +139,13 @@ Performs a Bayesian analysis using the `emcee` package to fit a user-defined mod
 
 **Example**:
 ```python
+>>> import LabToolbox as lab
 >>> def model(x, a, b):
 ...     return a * x + b
 >>> x = np.linspace(0, 10, 50)
 >>> y = model(x, 2.5, 1.0) + np.random.normal(0, 0.5, size=x.size)
 >>> sy = 0.5 * np.ones_like(y)
->>> posterior(x, y, sy, model, [1, 1])
+>>> lab.stats.posterior(x, y, sy, model, [1, 1])
 ```
 
 > **Note**: Only uniform priors are currently supported; parameters are rejected if outside the user-specified bounds or if negative (in the absence of bounds).  
