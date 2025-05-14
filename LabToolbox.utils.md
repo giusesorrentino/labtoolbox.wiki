@@ -39,11 +39,12 @@ Formats values and their uncertainties into LaTeX-compatible strings of the form
 
 **Example**:  
 ```python
->>> format_str(1.23456, 0.04321)
+>>> import LabToolbox as lab
+>>> lab.utils.format_str(1.23456, 0.04321)
 '$1.235 \\pm 0.043$'
->>> format_str([1.23456, 2.345], [0.04321, 0.012])
+>>> lab.utils.format_str([1.23456, 2.345], [0.04321, 0.012])
 ['$1.235 \\pm 0.043$', '$2.355 \\pm 0.012$']
->>> format_str(5.0, 0.0)
+>>> lab.utils.format_str(5.0, 0.0)
 '$5.0$'
 ```
 
@@ -64,11 +65,12 @@ Writes a LaTeX-formatted table to a file with a caption, label, and predefined s
 
 **Example**:  
 ```python
+>>> import LabToolbox as lab
 >>> # Example data: measurements with uncertainties
 >>> measurements = np.array([1.23456, 2.34567, 3.45678])
 >>> uncertainties = np.array([0.04321, 0.01234, 0.05678])
 >>> # Format data and uncertainties using format_str
->>> formatted_data = format_str(measurements, uncertainties)
+>>> formatted_data = lab.utils.format_str(measurements, uncertainties)
 >>> # Create table data with formatted values and a second column for notes
 >>> table_data = [
 ...     [formatted_data[0], "Sample 1"],
@@ -77,7 +79,7 @@ Writes a LaTeX-formatted table to a file with a caption, label, and predefined s
 ... ]
 >>> header = ["Measurement", "Description"]
 >>> # Write LaTeX table to file
->>> latex_table(
+>>> lab.utils.latex_table(
 ...     data = table_data,
 ...     header = header,
 ...     filename = "measurements.tex",
@@ -85,19 +87,6 @@ Writes a LaTeX-formatted table to a file with a caption, label, and predefined s
 ...     label = "tab:measurements"
 ... )
 ```
----
-
-## `LabToolbox.utils.noise`
-
-**Description**:  
-Generates an array of random noise samples from a normal distribution.
-
-**Parameters**:  
-- `n` (*int*): Number of samples to generate.  
-- `std` (*float*): Standard deviation of the normal distribution.
-
-**Returns**:  
-- (*numpy.ndarray*): Array of `n` random samples with mean 0 and standard deviation `std`.
 
 ---
 
@@ -116,15 +105,16 @@ Converts a physical quantity between units, supporting SI prefixes, non-SI units
 
 **Example**:  
 ```python
->>> convert(1000, "erg", "J")
+>>> import LabToolbox as lab
+>>> lab.utils.convert(1000, "erg", "J")
 Input:  1000 [erg]
 Output: 0.0001 [J]
 0.0001
->>> convert(60, "km/h", "m/s")
+>>> lab.utils.convert(60, "km/h", "m/s")
 Input:  60 [km/h]
 Output: 16.666666666666668 [m/s]
 16.666666666666668
->>> convert(1, "eV/Å^3", "GeV/fm^3")
+>>> lab.utils.convert(1, "eV/Å^3", "GeV/fm^3")
 Input:  1 [eV/Å^3]
 Output: 0.1602176634 [GeV/fm^3]
 0.1602176634
