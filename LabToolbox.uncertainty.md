@@ -41,7 +41,7 @@ Propagates uncertainty from input arrays to a generic function using the `uncert
 
 ---
 
-## ` LabToolbox.uncertainty.montecarlo`
+## `LabToolbox.uncertainty.montecarlo`
 
 **Description**:  
 Estimates the propagated uncertainty on a function of `N` variables using Monte Carlo simulation. This method samples input variables from normal distributions and evaluates the function to compute mean and standard deviation.
