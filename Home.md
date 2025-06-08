@@ -1,6 +1,6 @@
 # LabToolbox Wiki
 
-Welcome to the **LabToolbox Wiki**, the official documentation hub for the LabToolbox Python package.  
+Welcome to the **LabToolbox Wiki**, the official documentation hub for the `labtoolbox` Python package.  
 
 This library is designed to streamline data analysis and visualization tasks, with a particular focus on **experimental physics** and related scientific fields. It offers a comprehensive suite of functions for **curve fitting**, **uncertainty propagation**, **signal processing**, **statistical analysis**, and **scientific plotting**, making it an invaluable resource for students, researchers, and professionals alike.
 
