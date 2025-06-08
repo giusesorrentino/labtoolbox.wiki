@@ -1,6 +1,6 @@
 This module provides functions for signal processing and analysis, including power spectrum computation, discrete Fourier series approximation, and harmonic decomposition of real-valued signals. It leverages libraries such as `numpy`, `scipy`, and `matplotlib` for efficient computation and visualization.
 
-## `LabToolbox.signals.dfs`
+## `labtoolbox.signals.dfs`
 
 **Description**:  
 Computes the discrete Fourier series approximation of a sampled function, optionally applying a low-pass filter and plotting the results. This function is useful for reconstructing periodic signals from discrete data.
@@ -26,7 +26,7 @@ Computes the discrete Fourier series approximation of a sampled function, option
 
 ---
 
-## `LabToolbox.signals.fourier_series`
+## `labtoolbox.signals.fourier_series`
 
 **Description**:  
 Computes the Fourier series approximation of a continuous function $f(x)$ over a specified interval, with optional plotting of the original and approximated functions.
