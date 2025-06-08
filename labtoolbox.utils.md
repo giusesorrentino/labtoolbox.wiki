@@ -1,6 +1,6 @@
 This module provides utility functions for statistical calculations, data formatting, and visualization support within the `LabToolbox` package. It includes custom implementations of mean, covariance, and variance, as well as tools for formatting results and generating LaTeX tables.
 
-## `LabToolbox.utils.PrintResult`
+## `labtoolbox.utils.PrintResult`
 
 **Description**:  
 Prints a formatted string in the "mean ± sigma" format, with sigma rounded to two significant figures and mean rounded consistently.
@@ -16,7 +16,7 @@ Prints a formatted string in the "mean ± sigma" format, with sigma rounded to t
 
 ---
 
-## `LabToolbox.utils.format_str`
+## `labtoolbox.utils.format_str`
 
 **Description**:  
 Formats values and their uncertainties into LaTeX-compatible strings of the form "$data \pm data_err$". The function ensures proper rounding, handling both single values and arrays.
@@ -50,7 +50,7 @@ Formats values and their uncertainties into LaTeX-compatible strings of the form
 
 ---
 
-## `LabToolbox.utils.latex_table`
+## `labtoolbox.utils.latex_table`
 
 **Description**:  
 Writes a LaTeX-formatted table to a file with a caption, label, and predefined styling.
@@ -90,7 +90,7 @@ Writes a LaTeX-formatted table to a file with a caption, label, and predefined s
 
 ---
 
-## `LabToolbox.utils.convert`
+## `labtoolbox.utils.convert`
 
 **Description**:  
 Converts a physical quantity between units, supporting SI prefixes, non-SI units, and compound units. The function uses `astropy.units` to handle unit conversions, providing accurate transformations and informative output.
@@ -122,4 +122,4 @@ Output: 0.1602176634 [GeV/fm^3]
 
 ---
 
-This documentation will be updated as additional modules and functions are added to the `LabToolbox` package. For contributions or issues, please refer to the GitHub repository.
+This documentation will be updated as additional modules and functions are added to the `labtoolbox` package. For contributions or issues, please refer to the GitHub repository.
